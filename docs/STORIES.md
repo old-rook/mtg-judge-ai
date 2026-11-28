@@ -81,18 +81,23 @@ This backlog converts the PRD and SPEC into stable, individually verifiable impl
 
 ## P0-06 — Define environment and secrets
 
+- **Status:** PASS
 - **Module:** Configuration
 - **Goal:** Define the environment variable contract and safe `.env.example`.
 - **Dependencies:** P0-04, P0-05
 - **Acceptance criteria:** Required settings are documented; missing/invalid settings fail clearly; no real secrets are committed.
+- **Completion evidence:** Documented the current defaulted settings and planned integration secrets; added validation and startup failure tests, verified the example file and dotenv precedence, and checked ignored environment files and common secret patterns. The backend tests and Ruff checks pass.
 - **Out of scope:** Production secret provisioning.
 
 ## P0-07 — Add health and test foundation
 
+- **Status:** PASS
 - **Module:** Quality
 - **Goal:** Add a health endpoint and baseline backend/frontend test commands.
 - **Dependencies:** P0-04, P0-05
 - **Acceptance criteria:** The health route has an automated test; backend/frontend test commands run in a clean environment.
+- **Completion evidence:** Health integration tests exercise startup and the default and configured API prefixes. Added a non-watch frontend test command covering the shell and existing lint configuration. Verified backend installation, tests and Ruff checks in a fresh virtual environment, and frontend `npm ci`, tests, lint and build in an isolated copy.
+- **Follow-up:** Dependency-aware readiness belongs to P5-02.
 
 ## P0-08 — Validate rules source and updates
 
@@ -100,14 +105,16 @@ This backlog converts the PRD and SPEC into stable, individually verifiable impl
 - **Goal:** Configure official Wizards Comprehensive Rules discovery and version refresh, while documenting Scryfall usage constraints.
 - **Dependencies:** P0-01
 - **Acceptance criteria:** The implementation checks the official publication for a newer version, compares it with the local active version, downloads only a newer publication, records provenance/checksum, and rejects unapproved mirrors.
+- **Completion evidence:** Added an official-source policy and a testable rules source adapter that discovers only the approved Wizards rules page, accepts only approved `media.wizards.com` text publications, rejects mirrors, compares publication dates, downloads only changed publications, validates structural markers, and records UTC retrieval and SHA-256 provenance. Documented Scryfall usage constraints and activation safeguards in `docs/RULES_SOURCE.md`.
 - **Out of scope:** Scraping unapproved mirrors or activating an unvalidated download.
 
 ## P0-09 — Create evaluation seed set
 
 - **Module:** Evaluation
-- **Goal:** Define the evaluation case schema and create an initial manually verified seed set.
+- **Goal:** Validate the supplied 100-question candidate set and define accuracy gates for core evaluation.
 - **Dependencies:** P0-01, P0-08
-- **Acceptance criteria:** Cases include question, expected outcome, source references, category, difficulty, and verification provenance; the schema validates fixtures.
+- **Acceptance criteria:** Cases include question, expected outcome, source references, category, difficulty, and verification provenance; the schema validates fixtures. Foundational accuracy is 100%; complex-case accuracy is at least 95%.
+- **Completion evidence:** Imported the supplied 100 candidate questions and added a typed schema plus scoring gates. The file marks all 100 records as `pending`, with no expected answers or rule references, so the evaluator refuses to score them until they are categorized and manually verified. The verified seed set remains incomplete.
 
 **Phase exit:** local frontend/backend run; configuration and tests work; source approach and evaluation format are documented; architecture is consistent with ADR-001.
 

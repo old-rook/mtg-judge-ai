@@ -13,6 +13,13 @@ Completed stories:
 - **P0-03:** Repository conventions documented.
 - **P0-04:** FastAPI backend skeleton, typed settings, versioned router, and health endpoint implemented.
 - **P0-05:** Responsive Next.js Rules Assistant shell implemented.
+- **P0-06:** Environment contract, safe example, and configuration validation implemented.
+- **P0-07:** Health endpoint tests and backend/frontend test foundations verified.
+- **P0-08:** Approved Comprehensive Rules source policy and refresh adapter documented and implemented.
+
+The supplied P0-09 evaluation questions are imported as candidates. Their expected
+answers and rule references still need manual verification before the core evaluation
+can be scored.
 
 See the [story backlog](docs/STORIES.md) for phase status and acceptance criteria.
 
@@ -24,10 +31,13 @@ mtg-judge-ai/
     app/
       api/v1/       # Versioned HTTP routes
       core/         # Application settings and error handling
+      evaluation/   # Evaluation dataset schema and scoring
+      rules/        # Rules source policy and update support
       main.py       # FastAPI app factory and ASGI app
     tests/
       unit/
       integration/
+      fixtures/     # Rules evaluation candidate dataset
     pyproject.toml
     .env.example
   frontend/
@@ -68,16 +78,36 @@ If PowerShell does not allow environment activation, invoke the environment's Py
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 ```
 
-The current settings are:
+The backend reads `backend/.env` when started from `backend/`; process environment
+variables take precedence. Names are case-insensitive; unrecognized names are
+ignored. Restart the backend after changing settings because settings are cached.
+The frontend currently has no application environment variables and does not
+connect to the backend.
 
-| Variable | Default | Purpose |
+All current settings have defaults, so a missing `.env` or omitted variable is
+valid. Explicit invalid values fail when the application is imported, before it
+starts serving requests:
+
+| Variable | Default | Contract |
 |---|---|---|
-| `APP_ENV` | `development` | Application environment label |
-| `LOG_LEVEL` | `INFO` | Application log level |
-| `API_V1_PREFIX` | `/api/v1` | Prefix for versioned API routes |
-| `CORS_ORIGINS` | `http://localhost:3000` | Comma-separated allowed browser origins |
+| `APP_ENV` | `development` | Non-empty label containing letters, digits, `_`, or `-`; starts with a letter or digit. |
+| `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL` (case-insensitive). |
+| `API_V1_PREFIX` | `/api/v1` | Non-root absolute path of URL-safe segments, without a trailing slash or `.` / `..` segments. |
+| `CORS_ORIGINS` | `http://localhost:3000` | Comma-separated list or JSON array of HTTP(S) origins, with no credentials, paths, trailing slashes, queries, or fragments. An empty value or `[]` allows no origins. Wildcards are not supported. |
 
-Settings are validated at startup. Keep real secrets out of the repository; no provider credentials are needed for the current skeleton.
+For example, `CORS_ORIGINS=http://localhost:3000,https://app.example.com`
+allows both origins. Browser origin matching includes the scheme and port. Use
+only trusted origins: the backend enables credentialed CORS.
+
+No secrets are required by the current skeleton. Provider credentials and
+database URLs listed in the specification are **planned**, not yet loaded or
+validated; their stories must introduce and validate them when the integrations
+exist. Keep real credentials in an ignored local `.env` or deployment secret
+manager, never in `.env.example`, frontend code, `NEXT_PUBLIC_` variables, logs,
+or commits. `.env.example` contains only non-secret defaults. If a credential is
+exposed, revoke or rotate it; deleting a file does not erase Git history.
+Validation messages suppress input values, but logs and diagnostic objects should
+still be treated as potentially sensitive.
 
 ## Run backend checks
 
@@ -108,20 +138,21 @@ Open `http://localhost:3000`. The frontend runs independently of the backend for
 From `frontend/`, run:
 
 ```powershell
+npm test
 npm run lint
-npm run test:lint
 npm run build
 ```
 
-The build also checks TypeScript. To smoke-test the production build, stop the development server first, then run:
+`npm test` runs the Vitest/React Testing Library component tests and the existing
+lint-configuration tests once; `npm run test:lint` runs just the latter. The
+component tests cover the synchronous Rules Assistant shell, not a full browser
+or async server components. The build also checks TypeScript. To smoke-test the production build, stop the development server first, then run:
 
 ```powershell
 npm start
 ```
 
 Visit `http://localhost:3000` and check that the Rules Assistant shell renders. Resize the browser to check the mobile and desktop layouts. The question input and send button should be disabled: chat is not implemented yet. Press `Ctrl+C` to stop the server.
-
-`test:lint` checks the lint configuration. There is no automated application or component test suite yet; it is planned for P0-07.
 
 The lint configuration uses ESLint 10-compatible Next.js, TypeScript, React, and accessibility plugins rather than `eslint-config-next`, whose React, import, and accessibility plugins do not yet declare ESLint 10 support. The replacement React rules are not identical to the original rules. Its accessibility plugin's `minimatch` dependency is overridden to a patched version.
 
@@ -148,6 +179,9 @@ Health check:
 ```powershell
 Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/v1/health" -Method Get
 ```
+
+The endpoint is a basic application liveness check; it does not check external
+services or database readiness. Its path follows `API_V1_PREFIX`.
 
 Expected response:
 
@@ -180,3 +214,4 @@ These are planned integrations; they are not all implemented in the current back
 - [Technical specification](docs/SPEC.md)
 - [Implementation stories](docs/STORIES.md)
 - [Repository conventions](docs/REPOSITORY_CONVENTIONS.md)
+- [Rules source and refresh decision](docs/RULES_SOURCE.md)

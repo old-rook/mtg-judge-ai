@@ -67,7 +67,7 @@ Before P0-04 and P0-05 add project-specific commands, a clean checkout must be a
 ## Formatting and quality
 
 - Backend: format with Ruff, lint with Ruff, and test with pytest.
-- Frontend: lint with the Next.js/ESLint configuration and verify production builds.
+- Frontend: run `npm test` for component and lint-configuration tests, lint with the Next.js/ESLint configuration, and verify production builds.
 - Run focused tests before full suites.
 - Do not add unrelated fixes or architecture changes in a story.
 

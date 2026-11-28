@@ -1,12 +1,24 @@
+import pytest
 from fastapi.testclient import TestClient
 
-from app.main import create_app
+import app.main as main
+from app.core.config import Settings
 
 
-def test_health_endpoint() -> None:
-    client = TestClient(create_app())
+@pytest.mark.parametrize("prefix", ["/api/v1", "/judge/v1"])
+def test_health_endpoint(monkeypatch: pytest.MonkeyPatch, prefix: str) -> None:
+    settings = Settings(
+        _env_file=None,
+        APP_ENV="test",
+        LOG_LEVEL="INFO",
+        API_V1_PREFIX=prefix,
+        CORS_ORIGINS="",
+    )
+    monkeypatch.setattr(main, "get_settings", lambda: settings)
 
-    response = client.get("/api/v1/health")
+    with TestClient(main.create_app()) as client:
+        response = client.get(f"{prefix}/health")
+        assert client.get("/health").status_code == 404
 
     assert response.status_code == 200
     assert response.json() == {

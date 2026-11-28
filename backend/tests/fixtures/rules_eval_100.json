@@ -1,0 +1,1654 @@
+{
+  "dataset_name": "MTG-Judge-AI Rules Evaluation Dataset",
+  "version": "1.0.0",
+  "description": "100 candidate MTG rules questions for retrieval and answer-quality evaluation. Questions are synthetic and require answer/rules verification before use as ground truth.",
+  "count": 100,
+  "records": [
+    {
+      "id": "MTG-001",
+      "question": "If I attack with a 3/3 creature and my opponent blocks with a 2/2 creature, how much damage is dealt to each creature, and which creatures survive?",
+      "difficulty": "beginner",
+      "category": "combat",
+      "cards_or_mechanics": [
+        "Combat damage"
+      ],
+      "expected_answer": "Your 3/3 deals 3 damage to the 2/2 and survives, the 2/2 deals 2 damage to the 3/3 and dies.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-002",
+      "question": "Can a creature that entered the battlefield this turn block during my opponent's next combat?",
+      "difficulty": "beginner",
+      "category": "summoning_sickness",
+      "cards_or_mechanics": [
+        "Summoning sickness",
+        "Blocking"
+      ],
+      "expected_answer": "Yes. Summoning sickness only prevents it from being tapped to attack or activating its tap ability.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-003",
+      "question": "During my opponent's end step, when do I receive priority to cast an instant?",
+      "difficulty": "beginner",
+      "category": "timing",
+      "cards_or_mechanics": [
+        "Priority",
+        "Turn structure"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-004",
+      "question": "My opponent casts Lightning Bolt targeting my 2/2 creature. In response, I cast Giant Growth targeting that creature. What happens when the spells resolve?",
+      "difficulty": "beginner",
+      "category": "stack",
+      "cards_or_mechanics": [
+        "Lightning Bolt",
+        "Giant Growth"
+      ],
+      "expected_answer": "Giant Growth resolves first as it is later on the stack, boosting the creature's power and toughness to 5/5. Then Lightning Bolt resolves, dealing 3 damage. The creature survives with 2 toughness remaining.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-005",
+      "question": "Does hexproof protect my creature from a spell that says 'destroy all creatures'?",
+      "difficulty": "beginner",
+      "category": "targeting",
+      "cards_or_mechanics": [
+        "Hexproof",
+        "Board wipe"
+      ],
+      "expected_answer": "No. Hexproof only prevents a creature from being targeted by spells or abilities your opponents control but 'destroy all creatures' does not target.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-006",
+      "question": "A creature with deathtouch deals 1 damage to a creature with 5 toughness. Is the damaged creature destroyed?",
+      "difficulty": "beginner",
+      "category": "keywords",
+      "cards_or_mechanics": [
+        "Deathtouch"
+      ],
+      "expected_answer": "Yes. Deathtouch means any amount of damage is enough to destroy a creature, so the 1 damage from the deathtouch creature is sufficient to destroy the 5 toughness creature.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-007",
+      "question": "Can a creature with reach block a creature with flying?",
+      "difficulty": "beginner",
+      "category": "keywords",
+      "cards_or_mechanics": [
+        "Reach",
+        "Flying"
+      ],
+      "expected_answer": "Yes. A creature with reach can block creatures with flying.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-008",
+      "question": "Does a creature with vigilance tap when it attacks?",
+      "difficulty": "beginner",
+      "category": "keywords",
+      "cards_or_mechanics": [
+        "Vigilance"
+      ],
+      "expected_answer": "No. A creature with vigilance does not tap when it attacks.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-009",
+      "question": "I am at 2 life and gain 5 life. What is my life total after the life-gain effect resolves?",
+      "difficulty": "beginner",
+      "category": "lifegain",
+      "cards_or_mechanics": [
+        "Life total",
+        "Lifelink"
+      ],
+      "expected_answer": "Your life total becomes 7 after gaining 5 life.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-010",
+      "question": "A token creature dies and is put into a graveyard. Can I return that same token card from the graveyard to the battlefield later?",
+      "difficulty": "beginner",
+      "category": "tokens",
+      "cards_or_mechanics": [
+        "Tokens",
+        "Zone changes"
+      ],
+      "expected_answer": "No. While a token creature technically enters the graveyard when it dies (triggering 'dies' effects), it is not a card and ceases to exist as a state-based action before any player can act.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-011",
+      "question": "My opponent casts Murder targeting my creature. In response, I sacrifice that creature. What happens to Murder when it tries to resolve?",
+      "difficulty": "intermediate",
+      "category": "stack",
+      "cards_or_mechanics": [
+        "Murder",
+        "Sacrifice",
+        "Target legality"
+      ],
+      "expected_answer": "Murder will be put into the graveyard without resolving because its target is no longer legal when it tries to resolve.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-012",
+      "question": "I activate an ability of my creature. My opponent destroys that creature in response. Does the activated ability remain on the stack?",
+      "difficulty": "intermediate",
+      "category": "activated_abilities",
+      "cards_or_mechanics": [
+        "Activated abilities",
+        "Source removal"
+      ],
+      "expected_answer": "Yes. The activated ability remains on the stack even if its source is destroyed.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-013",
+      "question": "My 5/5 creature with trample is blocked by an indestructible 3/3. Can it assign excess combat damage to the defending player?",
+      "difficulty": "intermediate",
+      "category": "combat",
+      "cards_or_mechanics": [
+        "Trample",
+        "Indestructible"
+      ],
+      "expected_answer": "Yes. The 5/5 creature can assign excess 2 combat damage to the defending player due to trample. Indestructible just prevents the 3/3 from being destroyed but lethal 3 damage is still assigned.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-014",
+      "question": "A creature with double strike is blocked by a creature with first strike. In which combat damage steps do the creatures deal damage?",
+      "difficulty": "intermediate",
+      "category": "combat",
+      "cards_or_mechanics": [
+        "Double strike",
+        "First strike"
+      ],
+      "expected_answer": "Both creatures deal damage in the first strike combat damage step, and then the double strike creature deals damage again in the regular combat damage step.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-015",
+      "question": "My opponent targets my creature with a spell. In response, I give that creature hexproof. What happens to the targeted spell?",
+      "difficulty": "intermediate",
+      "category": "targeting",
+      "cards_or_mechanics": [
+        "Hexproof",
+        "Target legality"
+      ],
+      "expected_answer": "The spell fizzles (it goes to the graveyard without resolving) because its target is no longer legal after the creature gains hexproof.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-016",
+      "question": "My opponent casts a spell targeting my creature with ward {2}. When is the ward trigger put on the stack, and when must the ward cost be paid?",
+      "difficulty": "intermediate",
+      "category": "ward",
+      "cards_or_mechanics": [
+        "Ward",
+        "Triggered abilities"
+      ],
+      "expected_answer": "The ward trigger is put on the stack after the opponent has finished announcing targets and paying the total cost for their spell. It resolves before the original spell because it goes on the stack on top of it.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-017",
+      "question": "I control two permanents that each trigger whenever another creature enters under my control. I create one creature token. How many of those abilities trigger?",
+      "difficulty": "intermediate",
+      "category": "triggers",
+      "cards_or_mechanics": [
+        "Triggered abilities",
+        "Tokens"
+      ],
+      "expected_answer": "Both abilities trigger once each because each permanent has a separate triggered ability that watches for creatures entering under your control.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-018",
+      "question": "Two creatures with dies abilities die simultaneously. Do both dies abilities trigger?",
+      "difficulty": "intermediate",
+      "category": "death_triggers",
+      "cards_or_mechanics": [
+        "Dies",
+        "Simultaneous events"
+      ],
+      "expected_answer": "Both 'dies' abilities trigger because each creature has its own separate dies ability.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-019",
+      "question": "An Aura is attached to my creature. The creature gains hexproof. Does the Aura become unattached?",
+      "difficulty": "intermediate",
+      "category": "auras",
+      "cards_or_mechanics": [
+        "Auras",
+        "Hexproof"
+      ],
+      "expected_answer": "No. The Aura does not become unattached because hexproof only prevents the creature from being targeted by spells or abilities your opponents control.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-020",
+      "question": "My commander dies. Before I move it to the command zone, can an opponent respond to the commander-zone choice by casting a spell?",
+      "difficulty": "intermediate",
+      "category": "commander",
+      "cards_or_mechanics": [
+        "Commander",
+        "State-based actions",
+        "Priority"
+      ],
+      "expected_answer": "No. Opponents cannot respond to the commander-zone choice because state-based actions are checked and applied immediately, and the commander moves to the command zone as a state-based action.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-021",
+      "question": "I control Doubling Season and Parallel Lives. An effect would create three tokens under my control. How many tokens are created?",
+      "difficulty": "advanced",
+      "category": "replacement_effects",
+      "cards_or_mechanics": [
+        "Doubling Season",
+        "Parallel Lives",
+        "Replacement effects"
+      ],
+      "expected_answer": "Both cards's abilities would apply, so the three tokens would be doubled by Doubling Season and then doubled again by Parallel Lives, resulting in twelve tokens.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-022",
+      "question": "Two replacement effects would modify the same event. Who chooses which replacement effect applies first, and what happens if applying one makes the other no longer applicable?",
+      "difficulty": "advanced",
+      "category": "replacement_effects",
+      "cards_or_mechanics": [
+        "Replacement effects",
+        "Rule 616"
+      ],
+      "expected_answer": "The target of the effects would choose the order in which the replacement effects apply. If applying one replacement effect makes the other no longer applicable, the second effect does not apply.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-023",
+      "question": "My 5/5 creature with deathtouch and trample is blocked by two 3/3 creatures. Can I assign 1 damage to each blocker and the remaining 3 damage to the defending player?",
+      "difficulty": "advanced",
+      "category": "combat",
+      "cards_or_mechanics": [
+        "Deathtouch",
+        "Trample",
+        "Damage assignment"
+      ],
+      "expected_answer": "Yes. 1 damage is enough as lethal damage for deathtouch, so you can assign 1 damage to each blocker and the remaining 3 damage to the defending player. At the end of combat, all creatures will die and the defending player will receive 3 combat damage.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-024",
+      "question": "My 5/5 creature with double strike and trample is blocked by a 1/1 indestructible creature. How much damage can be assigned to the defending player in each combat damage step?",
+      "difficulty": "advanced",
+      "category": "combat",
+      "cards_or_mechanics": [
+        "Double strike",
+        "Trample",
+        "Indestructible"
+      ],
+      "expected_answer": "In the first combat damage step, the 5/5 deals 5 damage to the 1/1 indestructible creature, which survives due to indestructible, and 0 damage to the defending player. In the second combat damage step, the 5/5 again deals 5 damage to the 1/1 indestructible creature, which still survives, and 0 damage to the defending player.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-025",
+      "question": "I cast Counterspell targeting a spell. My opponent copies that spell. Does Counterspell also counter the copy?",
+      "difficulty": "advanced",
+      "category": "stack",
+      "cards_or_mechanics": [
+        "Counterspell",
+        "Copying spells",
+        "Targets"
+      ],
+      "expected_answer": "No. Counterspell only targets the original spell. The copy is a separate object and is not affected by the original Counterspell.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-026",
+      "question": "I copy a creature that has +1/+1 counters on it. Does the copy enter with those counters?",
+      "difficulty": "advanced",
+      "category": "copy_effects",
+      "cards_or_mechanics": [
+        "Copy effects",
+        "Counters"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-027",
+      "question": "Clone enters as a copy of a legendary creature I control. What happens under the legend rule?",
+      "difficulty": "advanced",
+      "category": "legendary_rule",
+      "cards_or_mechanics": [
+        "Clone",
+        "Legend rule"
+      ],
+      "expected_answer": "You choose which of the legendary creatures to keep on the battlefield. The other one is put into the graveyard due to the legend rule.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-028",
+      "question": "Several of my triggered abilities trigger at the same time. In what order do I put my triggers on the stack?",
+      "difficulty": "advanced",
+      "category": "triggers",
+      "cards_or_mechanics": [
+        "APNAP",
+        "Triggered abilities"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-029",
+      "question": "A creature with an ability that triggers when it dies has 0 toughness. Does its dies ability trigger when it is put into the graveyard?",
+      "difficulty": "advanced",
+      "category": "state_based_actions",
+      "cards_or_mechanics": [
+        "Zero toughness",
+        "Dies triggers",
+        "State-based actions"
+      ],
+      "expected_answer": "Yes. State-based actions are checked and applied immediately, so a creature with 0 toughness will die and its dies ability will trigger when it is put into the graveyard.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-030",
+      "question": "My commander is destroyed and I choose to move it to the command zone instead of leaving it in the graveyard. Does it still count as dying?",
+      "difficulty": "advanced",
+      "category": "commander",
+      "cards_or_mechanics": [
+        "Commander",
+        "Dies"
+      ],
+      "expected_answer": "Yes. The choice to move to command zone is a replacement effect that replaces the event of the commander going to the graveyard. The commander is still considered to have died, but it is moved to the command zone instead of the graveyard.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-031",
+      "question": "I control Humility and Glorious Anthem. What are my creatures' power and toughness, and do the timestamps of these permanents matter?",
+      "difficulty": "expert",
+      "category": "layers",
+      "cards_or_mechanics": [
+        "Humility",
+        "Glorious Anthem",
+        "Layers"
+      ],
+      "expected_answer": "Humility sets the base power and toughness to 1/1 for all creatures. Glorious Anthem, and other effects like +1/+1 counters are still applied on top of the base power and toughness, so your creatures become 2/2.  Timestamps doesn't matter in this case.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-032",
+      "question": "I control Blood Moon and Urborg, Tomb of Yawgmoth. What land types and mana abilities do nonbasic lands have?",
+      "difficulty": "expert",
+      "category": "layers",
+      "cards_or_mechanics": [
+        "Blood Moon",
+        "Urborg, Tomb of Yawgmoth",
+        "Layers"
+      ],
+      "expected_answer": "Blood Moon turns off Urborg, Tomb of Yawgmoth's ability to make lands into Swamps. Nonbasic lands lose all their other land types and can only produce colorless mana.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-033",
+      "question": "Blood Moon enters while Urza's Saga is on the battlefield. What happens to the Saga's abilities, chapter counters, and land type?",
+      "difficulty": "expert",
+      "category": "layers",
+      "cards_or_mechanics": [
+        "Blood Moon",
+        "Urza's Saga",
+        "Saga"
+      ],
+      "expected_answer": "Blood Moon turns all nonbasic lands into Mountains. Urza's Saga loses all its other land types and can only produce red mana. Its chapter counters and abilities are unaffected by Blood Moon.",
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-034",
+      "question": "Opalescence and Humility are both on the battlefield. How are affected enchantments' creature status, abilities, power, and toughness determined?",
+      "difficulty": "expert",
+      "category": "layers",
+      "cards_or_mechanics": [
+        "Opalescence",
+        "Humility",
+        "Layers"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-035",
+      "question": "I copy a permanent that is itself copying another permanent. Which copiable values does the new copy use?",
+      "difficulty": "expert",
+      "category": "copy_effects",
+      "cards_or_mechanics": [
+        "Copy effects",
+        "Copiable values"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-036",
+      "question": "I gain control of an opponent's creature until end of turn and attach an Aura I control to it. What happens to the Aura when control of the creature changes back?",
+      "difficulty": "expert",
+      "category": "control",
+      "cards_or_mechanics": [
+        "Control-changing effects",
+        "Auras"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-037",
+      "question": "A creature would be destroyed while a regeneration shield and an indestructible effect both apply. What happens to the creature?",
+      "difficulty": "expert",
+      "category": "replacement_effects",
+      "cards_or_mechanics": [
+        "Regeneration",
+        "Indestructible"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-038",
+      "question": "A creature's characteristic-defining ability sets its power and toughness based on the number of cards in my graveyard. How do +1/+1 counters and other continuous effects affect its final stats?",
+      "difficulty": "expert",
+      "category": "layers",
+      "cards_or_mechanics": [
+        "Characteristic-defining abilities",
+        "Layers",
+        "Counters"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-039",
+      "question": "A creature with a dies ability would be put into a graveyard, but a replacement effect exiles it instead. Does its dies ability trigger?",
+      "difficulty": "expert",
+      "category": "replacement_effects",
+      "cards_or_mechanics": [
+        "Dies",
+        "Replacement effects",
+        "Exile"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-040",
+      "question": "A creature has lethal damage marked on it. Before state-based actions are checked, it gains indestructible. Does it survive?",
+      "difficulty": "expert",
+      "category": "state_based_actions",
+      "cards_or_mechanics": [
+        "Indestructible",
+        "State-based actions",
+        "Priority"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-041",
+      "question": "I cast an instant targeting a creature. My opponent casts a spell that copies my instant and changes the copy's target. Can the copy resolve before the original, and what happens to each spell?",
+      "difficulty": "master",
+      "category": "stack_copy",
+      "cards_or_mechanics": [
+        "Copying spells",
+        "Stack"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-042",
+      "question": "I control Teysa Karlov and a creature with an ability that triggers when it dies and creates a token. How many times does the dies ability trigger, and how many tokens are created?",
+      "difficulty": "master",
+      "category": "death_triggers",
+      "cards_or_mechanics": [
+        "Teysa Karlov",
+        "Dies triggers"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-043",
+      "question": "I control Panharmonicon. A creature enters and has an ability that triggers when it or another artifact or creature enters. How many times does that ability trigger?",
+      "difficulty": "master",
+      "category": "trigger_doubling",
+      "cards_or_mechanics": [
+        "Panharmonicon",
+        "Triggered abilities"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-044",
+      "question": "I mutate a legendary creature onto another creature. What characteristics does the resulting merged permanent have, and how does the legend rule apply if I control another legendary permanent with that name?",
+      "difficulty": "master",
+      "category": "mutate",
+      "cards_or_mechanics": [
+        "Mutate",
+        "Legend rule"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-045",
+      "question": "I create a token copy of Progenitus until end of turn, then populate that token. What characteristics does the populated token have after the original copy effect expires?",
+      "difficulty": "master",
+      "category": "copy_populate",
+      "cards_or_mechanics": [
+        "Copy effects",
+        "Populate",
+        "Tokens"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-046",
+      "question": "An opponent controls my commander when it dies. Who may choose to move it to the command zone, and what happens if that choice is not made?",
+      "difficulty": "master",
+      "category": "commander",
+      "cards_or_mechanics": [
+        "Commander",
+        "Ownership",
+        "Dies"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-047",
+      "question": "An 11/11 creature with double strike and trample is blocked by a 1/1 indestructible creature. How much damage can be assigned to the defending player in each combat damage step?",
+      "difficulty": "master",
+      "category": "combat",
+      "cards_or_mechanics": [
+        "Double strike",
+        "Trample",
+        "Indestructible"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-048",
+      "question": "My opponent targets my Spellskite with a spell. I activate Spellskite's ability to change the target to Spellskite. Does this cause ward to trigger, and when is the target legality checked?",
+      "difficulty": "master",
+      "category": "ward",
+      "cards_or_mechanics": [
+        "Spellskite",
+        "Ward",
+        "Targeting"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-049",
+      "question": "I control Blood Moon, Humility, and a nonbasic land animated into a creature. What are that permanent's land types, creature types, abilities, and power/toughness?",
+      "difficulty": "master",
+      "category": "layers",
+      "cards_or_mechanics": [
+        "Blood Moon",
+        "Humility",
+        "Layers",
+        "Animation"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-050",
+      "question": "My commander would be exiled by a spell. Can I move it to the command zone instead, and do abilities that trigger when a card is exiled still trigger?",
+      "difficulty": "master",
+      "category": "commander",
+      "cards_or_mechanics": [
+        "Commander",
+        "Exile replacement",
+        "Zone-change triggers"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-051",
+      "question": "I control Blood Moon, Urborg, Tomb of Yawgmoth, and Yavimaya, Cradle of Growth. What land types and mana abilities do my nonbasic lands have?",
+      "difficulty": "judge_challenge",
+      "category": "layers_dependency",
+      "cards_or_mechanics": [
+        "Blood Moon",
+        "Urborg",
+        "Yavimaya",
+        "Layers",
+        "Dependencies"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-052",
+      "question": "I control Opalescence and Humility, and a permanent is a copy of an enchantment creature. How do copy effects and continuous effects determine its characteristics?",
+      "difficulty": "judge_challenge",
+      "category": "layers_copy",
+      "cards_or_mechanics": [
+        "Opalescence",
+        "Humility",
+        "Copy effects",
+        "Layers"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-053",
+      "question": "A spell causes multiple permanents to enter simultaneously, triggering abilities controlled by both players. In what order are those abilities put on the stack, and when are intervening-if conditions checked?",
+      "difficulty": "judge_challenge",
+      "category": "triggers_apnap",
+      "cards_or_mechanics": [
+        "APNAP",
+        "Simultaneous triggers",
+        "Intervening if"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-054",
+      "question": "Multiple damage replacement and prevention effects apply to one damage event. How is the order determined, and how much damage is ultimately dealt?",
+      "difficulty": "judge_challenge",
+      "category": "damage_prevention",
+      "cards_or_mechanics": [
+        "Damage replacement",
+        "Prevention",
+        "Replacement effects"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-055",
+      "question": "My 6/6 creature with double strike and trample is blocked by three 2/2 creatures. One blocker gains indestructible before first-strike damage. How must I assign damage in each combat damage step?",
+      "difficulty": "judge_challenge",
+      "category": "combat_assignment",
+      "cards_or_mechanics": [
+        "Double strike",
+        "Trample",
+        "Indestructible",
+        "Damage assignment"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-056",
+      "question": "An opponent creates a token copy of my creature, which has counters and is affected by continuous effects. Which characteristics are copied, and which counters or external modifications are not copied?",
+      "difficulty": "judge_challenge",
+      "category": "copy_layers",
+      "cards_or_mechanics": [
+        "Copy effects",
+        "Counters",
+        "Layers"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-057",
+      "question": "A merged creature containing my commander is destroyed. Which cards go to the graveyard, and when may I move the commander card to the command zone?",
+      "difficulty": "judge_challenge",
+      "category": "mutate_commander",
+      "cards_or_mechanics": [
+        "Mutate",
+        "Commander",
+        "Zone changes"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-058",
+      "question": "Several creatures die simultaneously, causing dies triggers. One trigger later creates a creature whose entry causes another trigger. How are state-based actions and triggered abilities processed between these events?",
+      "difficulty": "judge_challenge",
+      "category": "simultaneous_deaths",
+      "cards_or_mechanics": [
+        "State-based actions",
+        "Dies triggers",
+        "Triggered abilities"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-059",
+      "question": "An opponent activates an ability that changes the type of all lands. In response, I activate an ability that copies one of those lands. What characteristics does the copy have as the abilities resolve?",
+      "difficulty": "judge_challenge",
+      "category": "stack_layers",
+      "cards_or_mechanics": [
+        "Stack",
+        "Copy effects",
+        "Layers"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-060",
+      "question": "My creature has deathtouch, trample, double strike, and lifelink. It is blocked by two creatures, one of which has indestructible. Explain damage assignment, damage dealt, destruction, trample damage, and life gain in both combat damage steps.",
+      "difficulty": "judge_challenge",
+      "category": "multi_keyword_combat",
+      "cards_or_mechanics": [
+        "Deathtouch",
+        "Trample",
+        "Double strike",
+        "Lifelink",
+        "Indestructible"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-061",
+      "question": "I cast a creature spell. After it resolves, can my opponent cast an instant before I receive priority to cast another spell?",
+      "difficulty": "judge_challenge",
+      "category": "priority",
+      "cards_or_mechanics": [
+        "Priority",
+        "Active player"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-062",
+      "question": "My opponent casts a spell and I want to respond by tapping a land for mana. Can they respond to that mana ability?",
+      "difficulty": "judge_challenge",
+      "category": "mana_abilities",
+      "cards_or_mechanics": [
+        "Mana abilities",
+        "Stack"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-063",
+      "question": "I add mana to my mana pool during my precombat main phase and do not spend it. Does that mana remain in my pool through combat?",
+      "difficulty": "judge_challenge",
+      "category": "mana_pool",
+      "cards_or_mechanics": [
+        "Mana pool",
+        "Steps and phases"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-064",
+      "question": "I gain control of an opponent's creature that has been on the battlefield since before this turn. Can I attack with it immediately?",
+      "difficulty": "judge_challenge",
+      "category": "summoning_sickness",
+      "cards_or_mechanics": [
+        "Summoning sickness",
+        "Control"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-065",
+      "question": "If I attach an Equipment to an opponent's creature, who controls the Equipment and who controls the equipped creature?",
+      "difficulty": "judge_challenge",
+      "category": "equipment",
+      "cards_or_mechanics": [
+        "Equipment",
+        "Control"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-066",
+      "question": "My creature has protection from red. Can it be blocked by a red creature, enchanted by a red Aura, or targeted by a red spell?",
+      "difficulty": "judge_challenge",
+      "category": "protection",
+      "cards_or_mechanics": [
+        "Protection",
+        "DEBT"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-067",
+      "question": "I cast an Aura spell targeting an opponent's creature. In response, the creature gains hexproof. What happens to the Aura spell when it resolves?",
+      "difficulty": "judge_challenge",
+      "category": "aura_targeting",
+      "cards_or_mechanics": [
+        "Auras",
+        "Hexproof",
+        "Target legality"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-068",
+      "question": "A creature with indestructible is reduced to 0 toughness. Does indestructible save it?",
+      "difficulty": "judge_challenge",
+      "category": "indestructible",
+      "cards_or_mechanics": [
+        "Indestructible",
+        "State-based actions"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-069",
+      "question": "My 4/4 creature with deathtouch and trample is blocked by a 4/4 creature. What is the minimum damage I must assign to the blocker to assign damage to the defending player?",
+      "difficulty": "judge_challenge",
+      "category": "deathtouch_trample",
+      "cards_or_mechanics": [
+        "Deathtouch",
+        "Trample"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-070",
+      "question": "Can a creature with menace attack a planeswalker, and how many creatures must block it?",
+      "difficulty": "judge_challenge",
+      "category": "planeswalker_combat",
+      "cards_or_mechanics": [
+        "Menace",
+        "Planeswalkers",
+        "Combat"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-071",
+      "question": "If a spell says it deals damage to any target, can I choose a planeswalker as its target under the current rules?",
+      "difficulty": "judge_challenge",
+      "category": "planeswalker_damage",
+      "cards_or_mechanics": [
+        "Planeswalkers",
+        "Targeting"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-072",
+      "question": "I control two legendary permanents with the same name. Can I keep both if one is a token and the other is not?",
+      "difficulty": "judge_challenge",
+      "category": "legend_rule",
+      "cards_or_mechanics": [
+        "Legend rule",
+        "Tokens"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-073",
+      "question": "I copy an instant spell that has X in its mana cost. What is the value of X in the copy?",
+      "difficulty": "judge_challenge",
+      "category": "copy_spell",
+      "cards_or_mechanics": [
+        "Copying spells",
+        "X spells"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-074",
+      "question": "I copy a modal spell on the stack. Can I choose different modes for the copy?",
+      "difficulty": "judge_challenge",
+      "category": "modal_spell",
+      "cards_or_mechanics": [
+        "Copying spells",
+        "Modes"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-075",
+      "question": "My spell with cascade reveals a card with mana value less than the spell's mana value, but that card has an alternative cost. Can I cast it for that alternative cost?",
+      "difficulty": "judge_challenge",
+      "category": "cascade",
+      "cards_or_mechanics": [
+        "Cascade",
+        "Alternative costs"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-076",
+      "question": "I cast an instant using flashback and it is countered. Where does the card go?",
+      "difficulty": "judge_challenge",
+      "category": "flashback",
+      "cards_or_mechanics": [
+        "Flashback",
+        "Replacement effects",
+        "Zone changes"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-077",
+      "question": "I cast the Adventure half of a card and it resolves. Where does the card go, and when may I cast its creature half?",
+      "difficulty": "judge_challenge",
+      "category": "adventure",
+      "cards_or_mechanics": [
+        "Adventure",
+        "Exile"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-078",
+      "question": "I cast a card that was foretold. Can my opponent counter the spell, and does it return to the foretold state if countered?",
+      "difficulty": "judge_challenge",
+      "category": "foretell",
+      "cards_or_mechanics": [
+        "Foretell",
+        "Countering spells"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-079",
+      "question": "A Saga's final chapter ability triggers. If the Saga leaves the battlefield before that ability resolves, does the chapter ability still resolve?",
+      "difficulty": "judge_challenge",
+      "category": "saga",
+      "cards_or_mechanics": [
+        "Sagas",
+        "Triggered abilities"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-080",
+      "question": "It becomes night during a turn. What happens to daybound and nightbound permanents, and how does the game track day and night?",
+      "difficulty": "judge_challenge",
+      "category": "day_night",
+      "cards_or_mechanics": [
+        "Daybound",
+        "Nightbound",
+        "Day and night"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-081",
+      "question": "My creature phases out while an Aura and Equipment are attached to it. What happens to those attached permanents, and do they phase in with it?",
+      "difficulty": "judge_challenge",
+      "category": "phasing",
+      "cards_or_mechanics": [
+        "Phasing",
+        "Auras",
+        "Equipment"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-082",
+      "question": "A manifested face-down creature dies. When it is turned face up in the graveyard, can it be identified or returned as its front-face characteristics?",
+      "difficulty": "judge_challenge",
+      "category": "manifest",
+      "cards_or_mechanics": [
+        "Manifest",
+        "Face-down permanents",
+        "Zone changes"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-083",
+      "question": "My opponent casts a face-down creature using morph. Can I respond before it enters the battlefield, and how can I determine what it is?",
+      "difficulty": "judge_challenge",
+      "category": "morph",
+      "cards_or_mechanics": [
+        "Morph",
+        "Face-down spells"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-084",
+      "question": "A double-faced creature transforms while it has an Aura attached. Does the Aura remain attached if the transformed face is still a legal object for it?",
+      "difficulty": "judge_challenge",
+      "category": "transform",
+      "cards_or_mechanics": [
+        "Transforming",
+        "Auras",
+        "Double-faced cards"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-085",
+      "question": "One half of a meld pair leaves the battlefield while the melded permanent is on the battlefield. What happens to the melded permanent and its components?",
+      "difficulty": "judge_challenge",
+      "category": "meld",
+      "cards_or_mechanics": [
+        "Meld",
+        "Zone changes"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-086",
+      "question": "I have energy counters and control a permanent that leaves the battlefield. Do my energy counters leave with it?",
+      "difficulty": "judge_challenge",
+      "category": "energy",
+      "cards_or_mechanics": [
+        "Energy counters",
+        "Counters"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-087",
+      "question": "I have 9 poison counters and gain protection from poison. Does that remove existing poison counters or prevent future poison counters?",
+      "difficulty": "judge_challenge",
+      "category": "poison",
+      "cards_or_mechanics": [
+        "Poison counters",
+        "Protection"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-088",
+      "question": "My commander has been cast from the command zone twice this game. How much additional mana does the commander tax add to its next cast?",
+      "difficulty": "judge_challenge",
+      "category": "commander_tax",
+      "cards_or_mechanics": [
+        "Commander tax"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-089",
+      "question": "In Commander, my commander deals combat damage to an opponent while it is temporarily controlled by another player. Whose commander damage total is increased?",
+      "difficulty": "judge_challenge",
+      "category": "commander_damage",
+      "cards_or_mechanics": [
+        "Commander damage",
+        "Control",
+        "Combat"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-090",
+      "question": "In a Two-Headed Giant game, one player on a team gains 4 life. How does that affect the team's shared life total?",
+      "difficulty": "judge_challenge",
+      "category": "team_formats",
+      "cards_or_mechanics": [
+        "Two-Headed Giant",
+        "Life total"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-091",
+      "question": "A creature becomes a copy of another creature until end of turn, then receives a +1/+1 counter. What happens to its copied characteristics and counter at end of turn?",
+      "difficulty": "judge_challenge",
+      "category": "copy_characteristic",
+      "cards_or_mechanics": [
+        "Copy effects",
+        "Counters",
+        "Duration"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-092",
+      "question": "I cast Act of Treason targeting an opponent's creature. If that creature is blinked before end of turn, do I regain control of the new object?",
+      "difficulty": "judge_challenge",
+      "category": "control_change",
+      "cards_or_mechanics": [
+        "Control-changing effects",
+        "Blink",
+        "New objects"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-093",
+      "question": "I exile a creature and return it to the battlefield under its owner's control. Does it count as a new permanent, and do its enters-the-battlefield abilities trigger?",
+      "difficulty": "judge_challenge",
+      "category": "blink_etb",
+      "cards_or_mechanics": [
+        "Blink",
+        "Zone changes",
+        "ETB triggers"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-094",
+      "question": "My opponent casts a spell with an additional cost of sacrificing a creature. If I counter the spell, do they get the sacrificed creature back?",
+      "difficulty": "judge_challenge",
+      "category": "countering",
+      "cards_or_mechanics": [
+        "Additional costs",
+        "Countering spells"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-095",
+      "question": "I control two cost-reduction effects that each reduce the generic cost of my artifact spells by {1}. How do they apply to a spell with a generic mana cost of {2}?",
+      "difficulty": "judge_challenge",
+      "category": "cost_reduction",
+      "cards_or_mechanics": [
+        "Cost reductions",
+        "Casting spells"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-096",
+      "question": "Can I cast a spell using an alternative cost and also pay another alternative cost for the same spell?",
+      "difficulty": "judge_challenge",
+      "category": "alternative_cost",
+      "cards_or_mechanics": [
+        "Alternative costs",
+        "Casting spells"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-097",
+      "question": "I cast a spell with storm after casting three other spells this turn. How many storm copies are created, and can those copies be countered individually?",
+      "difficulty": "judge_challenge",
+      "category": "storm",
+      "cards_or_mechanics": [
+        "Storm",
+        "Copying spells",
+        "Stack"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-098",
+      "question": "A split card with two halves is in my graveyard. How is its mana value determined, and how does that differ while it is on the stack?",
+      "difficulty": "judge_challenge",
+      "category": "split_cards",
+      "cards_or_mechanics": [
+        "Split cards",
+        "Mana value",
+        "Stack"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-099",
+      "question": "A modal double-faced card is in my graveyard. Which face's characteristics are used to determine its characteristics in that zone?",
+      "difficulty": "judge_challenge",
+      "category": "modal_double_faced",
+      "cards_or_mechanics": [
+        "Modal double-faced cards",
+        "Zones"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    },
+    {
+      "id": "MTG-100",
+      "question": "Two effects each grant me an extra turn after the current turn. In what order do those extra turns occur?",
+      "difficulty": "judge_challenge",
+      "category": "extra_turns",
+      "cards_or_mechanics": [
+        "Extra turns",
+        "Turn structure"
+      ],
+      "expected_answer": null,
+      "relevant_rules": [],
+      "source_url": null,
+      "provenance": "synthetic_candidate",
+      "verification_status": "pending",
+      "rules_version": null
+    }
+  ]
+}

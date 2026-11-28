@@ -609,10 +609,14 @@ Human review remains necessary for semantic correctness and groundedness. Automa
 
 Evaluation gates:
 
-- card names, card-specific rules, and keywords: 100% correctness;
-- priority, stack, more than three-card interactions, layers, and similarly complex cases: at least 95% correctness;
+- foundational rules (keywords, mechanics, card-specific rules, and general game rules): 100% correctness;
+- complex rules (three-or-more-card interactions, priority, stack, layers, and similarly complex cases): at least 95% correctness;
 - citation accuracy: 100% for accepted displayed citations;
 - unsupported/invented citations: zero.
+
+Classify each case into one accuracy group before scoring; a complex interaction takes
+precedence over a foundational mechanic when both apply. Apply these gates only to
+manually verified expected outcomes, not unverified generated candidates.
 
 ## 11. Testing strategy
 
@@ -666,7 +670,12 @@ External provider tests should be isolated from ordinary unit tests. Use recorde
 
 ## 13. Configuration contract
 
-Names are proposed; align them with the repository's established settings convention.
+The [README](../README.md#set-up-the-backend-locally) is the authoritative
+contract for the currently implemented settings. All current settings have
+defaults; no provider or database credentials are required by the skeleton.
+The following is a **planned** set of names and values for future integrations,
+not a description of settings already loaded or validated. Align and validate
+each setting when its corresponding feature is implemented.
 
 ```dotenv
 # Application

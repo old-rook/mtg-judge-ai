@@ -236,7 +236,7 @@ Each phase is a release increment. Stories are intentionally small and independe
 | P0-06 | Environment and secrets | Define environment variable contract and safe `.env.example`. | P0-04, P0-05 | Required settings are documented; missing/invalid settings fail clearly; no real secrets are committed. |
 | P0-07 | Health and test foundation | Add backend health endpoint and baseline backend/frontend test commands. | P0-04, P0-05 | Health endpoint has an automated test; test commands run in a clean environment. |
 | P0-08 | Source and update validation | Confirm permitted/appropriate Comprehensive Rules source, version metadata, refresh process, and Scryfall usage constraints. | P0-01 | Source provenance and update assumptions are documented; ingestion is blocked from using an unapproved source. |
-| P0-09 | Evaluation seed set | Define evaluation case schema and create an initial small manually verified seed set. | P0-01, P0-08 | Cases include question, expected outcome, source references, category, and difficulty; provenance is recorded. |
+| P0-09 | Evaluation seed set | Validate the supplied 100-question candidate set, define its schema, and set core evaluation gates. | P0-01, P0-08 | Manually verified cases include expected outcomes, source references, category, difficulty, and provenance; foundational accuracy is 100% and complex-case accuracy is at least 95%. |
 
 **Phase exit:** local frontend/backend run; configuration and tests work; source approach and evaluation format are documented; architecture is consistent with ADR-001.
 
