@@ -28,6 +28,8 @@ node_modules/
 .next/
 out/
 coverage/
+frontend/next-env.d.ts
+*.tsbuildinfo
 
 # Local editor and operating-system files
 .vscode/

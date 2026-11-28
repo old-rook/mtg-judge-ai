@@ -71,10 +71,13 @@ This backlog converts the PRD and SPEC into stable, individually verifiable impl
 
 ## P0-05 — Create frontend skeleton
 
+- **Status:** PASS
 - **Module:** Frontend
 - **Goal:** Create the Next.js/React shell and base responsive layout.
 - **Dependencies:** P0-03
 - **Acceptance criteria:** The frontend starts locally and renders the empty Rules Assistant shell.
+- **Completion evidence:** Added a Next.js/React and Tailwind shell with a disabled question composer. Verified a clean `npm ci`, ESLint, production build and local production startup; checked the rendered layout at 320, 375, 768 and 1440 pixel viewport widths.
+- **Follow-up:** Chat behavior belongs to P1-02.
 
 ## P0-06 — Define environment and secrets
 

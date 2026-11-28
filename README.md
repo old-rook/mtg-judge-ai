@@ -2,7 +2,7 @@
 
 An unofficial Magic: The Gathering rules research assistant. The planned application will identify cards, retrieve Scryfall card data and rulings, search a versioned Comprehensive Rules knowledge base, and produce evidence-grounded answers with validated citations.
 
-The project is being implemented in phases. The current codebase contains the initial FastAPI backend foundation; the chat UI, card services, rules ingestion/retrieval, model integration, and agent are not implemented yet.
+The project is being implemented in phases. The current codebase contains the initial FastAPI backend and an empty frontend shell; chat functionality, card services, rules ingestion/retrieval, model integration, and the agent are not implemented yet.
 
 ## Current status
 
@@ -12,6 +12,7 @@ Completed stories:
 - **P0-02:** Layered architecture and single Investigation Agent baseline documented.
 - **P0-03:** Repository conventions documented.
 - **P0-04:** FastAPI backend skeleton, typed settings, versioned router, and health endpoint implemented.
+- **P0-05:** Responsive Next.js Rules Assistant shell implemented.
 
 See the [story backlog](docs/STORIES.md) for phase status and acceptance criteria.
 
@@ -29,6 +30,9 @@ mtg-judge-ai/
       integration/
     pyproject.toml
     .env.example
+  frontend/
+    app/            # Next.js application shell
+    package.json
   docs/
     PRD.md
     SPEC.md
@@ -42,6 +46,7 @@ Generated files, virtual environments, local `.env` files, and dependency/build 
 ## Requirements
 
 - Python 3.13 or newer
+- Node.js 24 or newer and npm
 - PowerShell on Windows (commands below use PowerShell syntax)
 
 ## Set up the backend locally
@@ -74,7 +79,7 @@ The current settings are:
 
 Settings are validated at startup. Keep real secrets out of the repository; no provider credentials are needed for the current skeleton.
 
-## Run checks
+## Run backend checks
 
 Run from `backend/` with the virtual environment active:
 
@@ -86,9 +91,45 @@ python -m ruff format --check app tests
 
 Tests use local fixtures and do not require live Scryfall, model, embedding, or database services.
 
+## Set up and run the frontend
+
+Install Node.js 24 or newer and npm. From the repository root, install the locked dependencies and start the development server:
+
+```powershell
+Set-Location .\frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000`. The frontend runs independently of the backend for now. Press `Ctrl+C` in the terminal to stop the server.
+
+## Test the frontend
+
+From `frontend/`, run:
+
+```powershell
+npm run lint
+npm run test:lint
+npm run build
+```
+
+The build also checks TypeScript. To smoke-test the production build, stop the development server first, then run:
+
+```powershell
+npm start
+```
+
+Visit `http://localhost:3000` and check that the Rules Assistant shell renders. Resize the browser to check the mobile and desktop layouts. The question input and send button should be disabled: chat is not implemented yet. Press `Ctrl+C` to stop the server.
+
+`test:lint` checks the lint configuration. There is no automated application or component test suite yet; it is planned for P0-07.
+
+The lint configuration uses ESLint 10-compatible Next.js, TypeScript, React, and accessibility plugins rather than `eslint-config-next`, whose React, import, and accessibility plugins do not yet declare ESLint 10 support. The replacement React rules are not identical to the original rules. Its accessibility plugin's `minimatch` dependency is overridden to a patched version.
+
 ## GitHub CI
 
 The [backend CI workflow](.github/workflows/backend-ci.yml) runs on pushes, pull requests, and manual dispatch. It installs the backend on Python 3.13, then checks lint, formatting, and tests. No secrets are needed. To require the checks before merging, configure a branch protection rule or ruleset in GitHub.
+
+The [Dependabot configuration](.github/dependabot.yml) checks the backend's Python dependencies, frontend npm dependencies, and GitHub Actions weekly and opens pull requests for available updates. To receive vulnerability alerts and security update pull requests, enable the dependency graph, Dependabot alerts, and Dependabot security updates in the repository's GitHub security settings. These features are separate from the weekly version-update schedule. The backend has no lock file, so vulnerability coverage for transitive dependencies may be incomplete.
 
 The workflow does not deploy the application; Railway deployment will be configured separately.
 
